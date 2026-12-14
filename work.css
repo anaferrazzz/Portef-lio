@@ -41,7 +41,7 @@ body {
     transform: translateX(-50%);
     width: 100vw;
     height: 28px;
-   background: linear-gradient(to bottom, rgba(214, 201, 143, 0.2), transparent);
+    background: linear-gradient(to bottom, rgba(214, 201, 143, 0.2), transparent);
     border-top: 1px solid rgba(241, 185, 129, 0.12);
     pointer-events: none;
 }
@@ -82,7 +82,7 @@ body {
     border-bottom: 1.5px solid var(--ink-dark);
 }
 
-/* --- TÍTULO "PROJECTS" E LINHA --- */
+/* --- TÍTULO "PROJECTS" E LINHA (DESKTOP INTACTO) --- */
 .works-main {
     width: 100%;
     max-width: 1500px;
@@ -92,24 +92,26 @@ body {
 
 .works-header-row {
     margin-bottom: 36px;
-    
 }
 
 .works-title {
-   position: relative;
+    position: relative;
     display: inline-block;
     font-family: 'Instrument Serif', Georgia, serif;
-   font-size: clamp(4rem, 7.4vw, 6.8rem); /* Levemente maior */
+    font-size: clamp(4rem, 7.4vw, 6.8rem);
     font-weight: 400;
     line-height: 0.95;
     letter-spacing: -0.02em;
     color: var(--ink-dark);
-    /* Empurra o título para a direita para que o texto chegue ao centro da primeira foto */
     margin-left: 16%;
-    padding-bottom: -3px; /* Quase pousado na linha */
-    margin-top: 24px; /* Puxa o título e a linha mais para baixo */
+    margin-top: 24px;
     padding-bottom: 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .works-title::after {
     content: '';
     position: absolute;
@@ -118,7 +120,20 @@ body {
     width: 100vw;
     height: 2px;
     background-color: #851220;
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
+
+.works-title.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.works-title.is-visible::after,
+.works-header-row:has(.works-title.is-visible) .works-rule {
+    opacity: 1;
+}
+
 .works-rule {
     display: none;
 }
@@ -155,7 +170,6 @@ body {
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 }
 
-/* Camada subtil para garantir leitura elegante do título por cima da foto */
 .project-card::after {
     content: '';
     position: absolute;
@@ -191,29 +205,6 @@ body {
     transform: translate(-50%, -54%);
     letter-spacing: 0.03em;
 }
-/* --- ANIMAÇÃO DE ENTRADA EM FADE (TÍTULO + LINHA) --- */
-.works-title {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.works-title::after,
-.works-header-row .works-rule {
-    opacity: 0;
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-
-.works-title.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.works-title.is-visible::after,
-.works-header-row:has(.works-title.is-visible) .works-rule {
-    opacity: 1;
-}
 
 /* --- TABLETS (até 1024px) --- */
 @media (max-width: 1024px) {
@@ -238,7 +229,6 @@ body {
     }
 }
 
-/* --- TELEMÓVEIS (até 768px) --- */
 @media (max-width: 768px) {
     body {
         padding: 24px 20px 44px;
@@ -265,11 +255,15 @@ body {
         margin-bottom: 24px;
     }
 
-    .works-title {
+   .works-title {
         margin-left: 0;
+        padding-bottom: 0;
         font-size: clamp(2.8rem, 12vw, 3.8rem);
     }
 
+    .works-title::after {
+        bottom: 3px;
+    }
     .works-rule {
         width: 100%;
     }

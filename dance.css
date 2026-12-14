@@ -342,7 +342,6 @@ body {
                 filter 0.35s ease;
 }
 
-/* Escurece suavemente ao passar o rato */
 .gallery-img-wrap::after {
     content: '';
     position: absolute;
@@ -473,60 +472,6 @@ body {
     right: 18px;
 }
 
-/* --- RESPONSIVO DA TERCEIRA SECÇÃO (TABLET E TELEMÓVEL) --- */
-@media (max-width: 1024px) {
-    .dance-gallery-section {
-        padding: 36px 0 80px;
-    }
-
-    .dance-masonry {
-        column-count: 2;
-        column-gap: 16px;
-    }
-
-    .gallery-card {
-        margin-bottom: 16px;
-    }
-}
-
-@media (max-width: 600px) {
-    .dance-gallery-section {
-        padding: 24px 0 64px;
-    }
-
-    .dance-masonry {
-        column-count: 1;
-        column-gap: 0;
-    }
-
-    .gallery-card {
-        margin-bottom: 16px;
-    }
-
-    .lightbox {
-        padding: 20px;
-    }
-
-    .lightbox-nav {
-        font-size: 2.4rem;
-        padding: 8px;
-    }
-
-    .lightbox-close {
-        top: 14px;
-        right: 18px;
-        font-size: 2.2rem;
-    }
-
-    .lightbox-prev {
-        left: 6px;
-    }
-
-    .lightbox-next {
-        right: 6px;
-    }
-}
-
 /* Botão no final de Dance para voltar a Works */
 .dance-back-wrap {
     width: 100%;
@@ -568,4 +513,229 @@ body {
 
 .dance-back-btn:hover::after {
     transform: translateX(4px);
+}
+
+/* ==========================================================
+   TABLETS (até 1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+    body {
+        padding: 32px 36px 0;
+    }
+
+    .nav-links {
+        gap: 24px;
+    }
+
+    .dance-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 28px;
+        gap: 24px;
+    }
+
+    .dance-image-col {
+        height: auto;
+        max-height: 62vh;
+        margin-right: 0;
+        justify-content: center;
+    }
+
+    .dance-hero-img {
+        height: auto;
+        max-height: 62vh;
+        object-position: center;
+    }
+
+    .dance-story {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 48px 0 64px;
+        gap: 32px;
+    }
+
+    .story-image-col {
+        justify-content: center;
+    }
+
+    .story-dancer-img {
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .story-text-col {
+        padding-right: 0;
+        gap: 28px;
+    }
+
+    .story-paragraph {
+        max-width: 100%;
+        align-self: stretch;
+        text-align: left;
+    }
+
+    .dance-gallery-section {
+        padding: 36px 0 80px;
+    }
+
+    .dance-masonry {
+        column-count: 2;
+        column-gap: 16px;
+    }
+
+    .gallery-card {
+        margin-bottom: 16px;
+    }
+}
+
+/* ==========================================================
+   TELEMÓVEIS (até 768px)
+   ========================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 20px 0;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-bottom: 24px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .nav-links a {
+        font-size: 1.05rem;
+    }
+
+    .dance-hero {
+        padding-top: 20px;
+        gap: 20px;
+    }
+
+    .dance-title-col {
+        padding-bottom: 12px;
+    }
+
+    .dance-title .title-line-1 {
+        font-size: clamp(3.4rem, 15vw, 4.8rem);
+    }
+
+    .dance-title .title-amp {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+        margin: 2px 0 2px clamp(86px, 28vw, 150px);
+    }
+
+    .dance-title .title-line-2 {
+        font-size: clamp(3.1rem, 13.5vw, 4.5rem);
+        margin-left: 12px;
+    }
+
+    .dance-title::after {
+        bottom: 2px;
+        right: 0;
+        height: 2px;
+    }
+
+    .dance-image-col {
+        max-height: 52vh;
+    }
+
+    .dance-hero-img {
+        max-height: 52vh;
+    }
+
+    .dance-story {
+        padding: 36px 0 48px;
+        gap: 24px;
+    }
+
+    .story-dancer-img {
+        max-width: 320px;
+    }
+
+    .story-text-col {
+        gap: 20px;
+    }
+
+    .story-paragraph {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .dance-gallery-section {
+        padding: 24px 0 64px;
+    }
+
+    .dance-masonry {
+        column-count: 1;
+        column-gap: 0;
+    }
+
+    .gallery-card {
+        margin-bottom: 16px;
+    }
+
+    .lightbox {
+        padding: 20px;
+    }
+
+    .lightbox-nav {
+        font-size: 2.4rem;
+        padding: 8px;
+    }
+
+    .lightbox-close {
+        top: 14px;
+        right: 18px;
+        font-size: 2.2rem;
+    }
+
+    .lightbox-prev {
+        left: 6px;
+    }
+
+    .lightbox-next {
+        right: 6px;
+    }
+
+    .dance-back-wrap {
+        padding: 28px 0 56px;
+    }
+}
+
+/* ==========================================================
+   TELEMÓVEIS MUITO PEQUENOS (até 480px)
+   ========================================================== */
+@media (max-width: 480px) {
+    body {
+        padding: 18px 16px 0;
+    }
+
+    .logo {
+        font-size: 1.55rem;
+    }
+
+    .nav-links {
+        gap: 10px 16px;
+    }
+
+    .dance-title .title-line-1 {
+        font-size: 3.1rem;
+    }
+
+    .dance-title .title-line-2 {
+        font-size: 2.85rem;
+    }
+
+    .story-dancer-img {
+        max-width: 270px;
+    }
 }
