@@ -1,0 +1,797 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-canvas: #f4f0d8;
+    --ink-dark: #111111;
+    --accent-rule: #7c3b3b;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    padding: 40px 60px 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR IGUAL ÀS RESTANTES PÁGINAS --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 36px;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 20;
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 28px;
+    background: linear-gradient(to bottom, rgba(214, 201, 143, 0.2), transparent);
+    border-top: 1px solid rgba(241, 185, 129, 0.12);
+    pointer-events: none;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--ink-dark);
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                letter-spacing 0.35s ease,
+                opacity 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    letter-spacing: -0.3px;
+    opacity: 0.78;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--ink-dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    padding-bottom: 4px;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--ink-dark);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* --- SECÇÃO HERO --- */
+.photography-main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.photography-hero {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    width: 100%;
+    min-height: calc(100vh - 112px);
+    align-items: center;
+    gap: 36px;
+}
+
+/* Coluna Esquerda: Título grande + linha vermelha a sair pela esquerda */
+.photography-title-col {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding-bottom: 24px;
+}
+
+.photography-title {
+    position: relative;
+    display: inline-block;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    color: var(--ink-dark);
+    padding-bottom: 18px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.photography-title .title-line {
+    font-size: clamp(5.2rem, 9.6vw, 9.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    display: block;
+}
+
+/* Linha #7c3b3b encostada à base do título e a sair pela margem esquerda */
+.photography-title::after {
+    content: '';
+    position: absolute;
+    bottom: 30px;
+    right: -12px;
+    width: 100vw;
+    height: 2.5px;
+    background-color: var(--accent-rule);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    will-change: opacity, transform;
+}
+
+.photography-title.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.photography-title.is-visible::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/* Coluna Direita: Fotografia em destaque */
+.photography-image-col {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-right: 0;
+}
+
+.photography-hero-img {
+    width: 100%;
+    max-width: 760px;
+    max-height: calc(100vh - 124px);
+    height: auto;
+    object-fit: cover;
+    display: block;
+    box-shadow: 0 20px 44px rgba(17, 17, 17, 0.1);
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.photography-hero-img.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ==========================================================
+   SECÇÃO 2: PROJETOS DE FOTOGRAFIA (TRIOLOGY OF MOVEMENT)
+   ========================================================== */
+.photography-projects-section {
+    width: 100%;
+    padding: 96px 0 120px;
+}
+
+.project-showcase {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+    gap: 56px;
+    width: 100%;
+}
+
+/* Imagem ao lado do texto alinhada com a margem da galeria */
+.project-image-col {
+    margin-left: 0;
+    margin-right: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+.project-featured-img {
+    width: 100%;
+    height: auto;
+    max-height: 88vh;
+    object-fit: cover;
+    display: block;
+}
+
+/* Coluna direita: Título + linha vermelha a sair pela margem direita */
+.project-content-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+}
+
+.project-title {
+    position: relative;
+    display: inline-block;
+    align-self: flex-start;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(3.4rem, 5.4vw, 5.2rem);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--ink-dark);
+    padding-bottom: 14px;
+    margin-bottom: 44px;
+}
+
+/* Linha vermelha que começa no início do título e sai totalmente pela direita */
+.project-title::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100vw;
+    height: 2.5px;
+    background-color: var(--accent-rule);
+}
+
+/* Dois parágrafos alinhados à esquerda */
+.project-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.project-paragraph {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.02rem, 1.15vw, 1.16rem);
+    line-height: 1.52;
+    color: var(--ink-dark);
+    text-align: left;
+    max-width: 640px;
+}
+
+.project-p-1,
+.project-p-2 {
+    align-self: flex-start;
+}
+
+/* ==========================================================
+   PROJETO 2: SEGUIR A CIDADE (LAYOUT ESPELHADO + GALERIA)
+   ========================================================== */
+.project-showcase--reversed {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
+    align-items: start;
+}
+
+.project-showcase--reversed .project-content-col {
+    width: 100%;
+    align-items: flex-start;
+}
+
+.project-title--left {
+    align-self: flex-end;
+    text-align: right;
+    font-size: clamp(4.2rem, 6.8vw, 6.4rem);
+    line-height: 0.94;
+    padding-bottom: 14px;
+    margin-bottom: 36px;
+}
+
+/* Sai pela margem esquerda do ecrã e estende-se até ao fim do título (junto à foto) */
+.project-title--left::after {
+    content: '';
+    position: absolute;
+    bottom: 22px;
+    left: auto;
+    right: 0;
+    width: 100vw;
+    height: 2.5px;
+    background-color: var(--accent-rule);
+}
+
+.project-showcase--reversed .project-paragraphs {
+    width: 100%;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.project-showcase--reversed .project-paragraph {
+    width: 100%;
+    max-width: 92%;
+    font-size: clamp(1.02rem, 1.15vw, 1.16rem);
+    line-height: 1.52;
+    text-align: left;
+}
+
+.project-showcase--reversed .project-p-1,
+.project-showcase--reversed .project-p-2 {
+    align-self: flex-start;
+}
+
+.project-image-col--right {
+    margin-left: 0;
+    margin-right: 0;
+    justify-content: flex-end;
+}
+
+/* ==========================================================
+   GALERIA DO PROJETO (MASONRY ENCAIXADO — 3 COLUNAS GRANDES)
+   ========================================================== */
+.project-gallery-masonry {
+    display: block;
+    width: 100%;
+    margin-top: 64px;
+    column-count: 3;
+    column-gap: 24px;
+}
+
+.project-gallery-masonry .gallery-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 24px 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    cursor: zoom-in;
+}
+
+.project-gallery-masonry .gallery-img-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: rgba(17, 17, 17, 0.06);
+}
+
+.project-gallery-masonry .gallery-img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.35s ease;
+}
+
+.project-gallery-masonry .gallery-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, 0);
+    transition: background 0.35s ease;
+    pointer-events: none;
+}
+
+.project-gallery-masonry .gallery-card:hover .gallery-img-wrap::after {
+    background: rgba(17, 17, 17, 0.32);
+}
+
+.project-gallery-masonry .gallery-card:hover .gallery-img-wrap img {
+    transform: scale(1.03);
+    filter: brightness(0.84);
+}
+
+/* --- LIGHTBOX --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 17, 17, 0.92);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: scale(0.96);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-content img {
+    max-width: 88vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+    object-fit: contain;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-content figcaption {
+    margin-top: 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #f4f0d8;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 24px;
+    right: 34px;
+    background: none;
+    border: none;
+    color: #f4f0d8;
+    font-size: 2.6rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 110;
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #f4f0d8;
+    font-size: 3.2rem;
+    line-height: 1;
+    padding: 12px 18px;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 110;
+}
+
+.lightbox-nav:hover {
+    opacity: 1;
+}
+
+.lightbox-prev {
+    left: 18px;
+}
+
+.lightbox-next {
+    right: 18px;
+}
+
+/* ==========================================================
+   RESPONSIVO — TABLETS (até 1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+    body {
+        padding: 28px 36px 48px;
+    }
+
+    .navbar {
+        padding-bottom: 28px;
+        margin-bottom: 24px;
+    }
+
+    .nav-links {
+        gap: 26px;
+    }
+
+    .photography-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 36px;
+        padding-top: 12px;
+    }
+
+    .photography-title .title-line {
+        font-size: clamp(4.4rem, 11.5vw, 7.2rem);
+    }
+
+    .photography-image-col {
+        margin-right: 0;
+        justify-content: center;
+    }
+
+    .photography-hero-img {
+        max-width: 100%;
+        max-height: 62vh;
+    }
+
+    .photography-projects-section {
+        padding: 64px 0 84px;
+    }
+
+    .project-showcase,
+    .project-showcase--reversed {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .project-image-col,
+    .project-showcase--reversed .project-image-col--right {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .project-showcase--reversed .project-content-col {
+        order: 2;
+        align-items: flex-start;
+    }
+
+    .project-showcase--reversed .project-image-col--right {
+        order: 1;
+    }
+
+    .project-featured-img {
+        max-height: 68vh;
+    }
+
+    .project-title {
+        margin-bottom: 32px;
+    }
+
+    .project-title--left {
+        align-self: flex-start;
+        text-align: left;
+        font-size: clamp(3.6rem, 9vw, 5.4rem);
+    }
+
+    .project-paragraphs,
+    .project-showcase--reversed .project-paragraphs {
+        gap: 28px;
+        align-items: flex-start;
+    }
+
+    .project-paragraph,
+    .project-showcase--reversed .project-paragraph {
+        max-width: 100%;
+    }
+
+    .project-showcase--reversed .project-p-1,
+    .project-showcase--reversed .project-p-2 {
+        align-self: flex-start;
+    }
+
+    .project-gallery-masonry {
+        margin-top: 44px;
+        column-count: 2;
+        column-gap: 18px;
+    }
+
+    .project-gallery-masonry .gallery-card {
+        margin-bottom: 18px;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVO — TELEMÓVEIS (até 600px)
+   ========================================================== */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 18px 40px;
+    }
+
+    .navbar {
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    .photography-hero {
+        gap: 28px;
+    }
+
+    .photography-title .title-line {
+        font-size: clamp(3.3rem, 13.5vw, 4.6rem);
+    }
+
+    .photography-title::after {
+        bottom: 10px;
+        right: -8px;
+        height: 2px;
+    }
+
+    .photography-hero-img {
+        max-height: 48vh;
+    }
+
+    .photography-projects-section {
+        padding: 48px 0 64px;
+    }
+
+    .project-image-col,
+    .project-showcase--reversed .project-image-col--right {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .project-featured-img {
+        max-height: 54vh;
+    }
+
+    .project-title {
+        font-size: clamp(2.6rem, 10vw, 3.6rem);
+        margin-bottom: 24px;
+    }
+
+    .project-title::after {
+        height: 2px;
+        bottom: 12px;
+    }
+
+    .project-title--left {
+        font-size: clamp(2.8rem, 11vw, 4rem);
+        margin-bottom: 24px;
+    }
+
+    .project-title--left::after {
+        height: 2px;
+        bottom: 14px;
+    }
+
+    .project-paragraph,
+    .project-showcase--reversed .project-paragraph {
+        max-width: 100%;
+        font-size: 1.05rem;
+    }
+
+    .project-p-1,
+    .project-p-2,
+    .project-showcase--reversed .project-p-1,
+    .project-showcase--reversed .project-p-2 {
+        align-self: flex-start;
+    }
+
+    .project-gallery-masonry {
+        margin-top: 32px;
+        column-count: 1;
+        column-gap: 0;
+    }
+
+    .project-gallery-masonry .gallery-card {
+        margin-bottom: 18px;
+    }
+}
+
+/* ==========================================================
+   ANIMAÇÃO DE APARECIMENTO SUAVE (SCROLL FADE-UP)
+   ========================================================== */
+.fade-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.fade-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ligeiro atraso escalonado para os parágrafos e cartões da galeria */
+.project-paragraphs .project-paragraph.fade-reveal:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.project-gallery-masonry .gallery-card.fade-reveal {
+    transition-duration: 0.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-reveal,
+    .photography-title,
+    .photography-title::after,
+    .photography-hero-img {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Botão no final de Dance para voltar a Works */
+.dance-back-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 48px 0 88px;
+}
+
+.dance-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border: 1px solid var(--ink-dark, #111111);
+    color: var(--ink-dark, #111111);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease;
+}
+
+.dance-back-btn::after {
+    content: '→';
+    font-style: normal;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dance-back-btn:hover {
+    background-color: var(--accent-rule, #7c3b3b);
+    border-color: var(--accent-rule, #7c3b3b);
+    color: #f4f0d8;
+    transform: translateY(-2px);
+}
+
+.dance-back-btn:hover::after {
+    transform: translateX(4px);
+}

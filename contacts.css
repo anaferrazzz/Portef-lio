@@ -1,0 +1,330 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-canvas: #f4f0d8;
+    --ink-dark: #111111;
+    --ink-muted: #2a2826;
+    --accent-rule: #7c3b3b;
+}
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    padding: 40px 60px 64px;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR IGUAL ÀS OUTRAS PÁGINAS --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 40px;
+    margin-bottom: 36px;
+    position: relative;
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 28px;
+    background: linear-gradient(to bottom, rgba(214, 201, 143, 0.2), transparent);
+    border-top: 1px solid rgba(241, 185, 129, 0.12);
+    pointer-events: none;
+}
+
+/* Logo com a mesma micro-animação suave da página inicial */
+.logo {
+    text-decoration: none;
+    color: var(--ink-dark);
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                letter-spacing 0.35s ease,
+                opacity 0.3s ease;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+    letter-spacing: -0.3px;
+    opacity: 0.78;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--ink-dark);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    padding-bottom: 4px;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+}
+
+/* Linha animada por baixo dos links ao passar o rato */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--ink-dark);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.contacts-main {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.contacts-editorial {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 60px;
+    padding: 20px 0 40px;
+}
+
+/* --- TÍTULO "Find / me" E LINHA A SAIR PELA ESQUERDA --- */
+.contacts-title-col {
+    position: relative;
+    padding-left: 6%;
+}
+
+.contacts-title {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(5.2rem, 11vw, 10.5rem);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: var(--ink-dark);
+    padding-bottom: 14px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contacts-title .title-top {
+    display: block;
+}
+
+.contacts-title .title-bottom {
+    display: block;
+    margin-left: clamp(75px, 11vw, 165px);
+}
+
+/* Linha vinho #7c3b3b que sai totalmente pela borda esquerda e termina junto ao "me" */
+.contacts-title::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    right: -12px; /* Faz a linha ultrapassar ligeiramente o final de "me" */
+    width: 100vw; /* Sai totalmente pela margem esquerda da janela */
+    height: 3px;
+    background-color: var(--accent-rule);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.contacts-title.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contacts-title.is-visible::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/* --- COLUNA DOS CONTACTOS À DIREITA --- */
+.contacts-list-col {
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 8%;
+    padding-bottom: 6px;
+}
+
+.contacts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contact-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-dark);
+    flex-shrink: 0;
+}
+
+.contact-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.contact-text,
+.contact-link {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+    color: var(--ink-dark);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+}
+
+.contact-link {
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.contact-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent-rule);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--accent-rule);
+}
+
+.contact-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* ==========================================================
+   RESPONSIVO (TABLETS E TELEMÓVEIS)
+   ========================================================== */
+@media (max-width: 960px) {
+    body {
+        padding: 28px 32px 48px;
+    }
+
+    .nav-links {
+        gap: 24px;
+    }
+
+    .contacts-editorial {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        align-items: start;
+    }
+
+    .contacts-title-col {
+        padding-left: 0;
+    }
+
+    .contacts-list-col {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 18px 40px;
+    }
+
+    .navbar {
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    .contacts-title {
+        font-size: clamp(4.2rem, 18vw, 6rem);
+    }
+
+    .contacts-title .title-bottom {
+        margin-left: 64px;
+    }
+
+    .contact-item {
+        gap: 20px;
+    }
+}
