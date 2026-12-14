@@ -175,7 +175,6 @@ body {
     text-align: left;
 }
 
-/* --- ANIMAÇÕES EDITORIAIS (JS) --- */
 .js-reveal {
     opacity: 0;
     transform: translateY(18px);
@@ -188,9 +187,7 @@ body {
     transform: translateY(0);
 }
 
-/* ==========================================================
-   TABLETS (paisagem e retrato até 1024px)
-   ========================================================== */
+
 @media (max-width: 1024px) {
     body {
         padding: 28px 36px 52px;
@@ -229,9 +226,7 @@ body {
     }
 }
 
-/* ==========================================================
-   TELEMÓVEIS (até 768px)
-   ========================================================== */
+
 @media (max-width: 768px) {
     body {
         padding: 20px 20px 44px;
@@ -253,7 +248,7 @@ body {
         font-size: 1rem;
     }
 
-    /* Imagem encostada completamente à margem direita da tela */
+   
     .silhouette-img {
         float: none;
         display: block;
@@ -283,9 +278,7 @@ body {
     }
 }
 
-/* ==========================================================
-   TELEMÓVEIS PEQUENOS (até 480px)
-   ========================================================== */
+
 @media (max-width: 480px) {
     body {
         padding: 18px 16px 36px;
@@ -295,7 +288,7 @@ body {
         gap: 12px 16px;
     }
 
-    /* Compensa exatamente os 16px de padding direito do body neste tamanho */
+    
     .silhouette-img {
         width: calc(100% + 16px);
         max-width: none;

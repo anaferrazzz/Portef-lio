@@ -1,37 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-
-    const heroImage = document.querySelector('.hero-image');
-    if (heroImage) {
-        const wrapper = document.querySelector('.hero-image-wrapper');
-        
-        if (wrapper) {
-            wrapper.style.perspective = '1000px';
-        }
-
-        heroImage.addEventListener('mousemove', (e) => {
-            const rect = heroImage.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = -((y - centerY) / centerY) * 14; 
-            const rotateY = ((x - centerX) / centerX) * 14;  
-            
-            heroImage.style.transition = 'transform 0.05s ease-out, filter 0.05s ease-out';
-            heroImage.style.transform = `rotate(15deg) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05) translateZ(30px)`;
-            heroImage.style.filter = `drop-shadow(${ -rotateY * 1.5 }px ${ 25 + rotateX * 1.5 }px 35px rgba(59, 130, 246, 0.45))`;
-        });
-
-        heroImage.addEventListener('mouseleave', () => {
-            heroImage.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease-out';
-            heroImage.style.transform = 'rotate(15deg) rotateX(0deg) rotateY(0deg) scale(1) translateZ(0px)';
-            heroImage.style.filter = 'drop-shadow(0 20px 40px rgba(9, 75, 182, 0.8))';
-        });
-    }
-
-    // 2. Logo "anafer"
     const logo = document.querySelector('.logo');
     if (logo) {
         logo.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
@@ -48,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Menu superior
     const navLinks = document.querySelectorAll('.nav-links a');
     navLinks.forEach(link => {
         link.style.position = 'relative';
@@ -82,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Título "Ana Ferraz"
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) {
         heroTitle.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
@@ -96,14 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. transição ao clicar na imagem ou no ecrã
-    const body = document.body;
-    document.addEventListener('click', () => {
-        if (body.classList.contains('intro-state')) {
-            body.classList.remove('intro-state');
-        }
-    });
-
     (function initAboutAnimations() {
         const run = () => {
             const aboutSection = document.querySelector('.about-editorial');
@@ -113,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const heading = document.querySelector('.about-heading');
             const paragraphs = document.querySelectorAll('.about-copy p');
 
-            // 1. Entrada do título + linha
             if (heading) {
                 heading.classList.add('js-reveal');
                 requestAnimationFrame(() => {
@@ -123,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            // 2. Entrada em cascata dos parágrafos
             paragraphs.forEach((p, index) => {
                 p.classList.add('js-reveal');
                 setTimeout(() => {
@@ -131,7 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 320 + index * 160);
             });
 
-            // 3. Micro-parallax suave com o rato (em desktop)
             if (photo && window.innerWidth > 768) {
                 window.addEventListener('mousemove', (e) => {
                     const moveX = (e.clientX / window.innerWidth - 0.5) * -10;
@@ -147,10 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
             run();
         }
     })();
-
 });
 
-/* --- ANIMAÇÃO DE ENTRADA DA PÁGINA WORKS --- */
 (function initWorksAnimation() {
     const run = () => {
         const worksTitle = document.querySelector('.works-title');
@@ -170,7 +122,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* --- ANIMAÇÃO DE ENTRADA DA PÁGINA CONTACTS --- */
 (function initContactsAnimation() {
     const run = () => {
         const contactsTitle = document.querySelector('.contacts-title');
@@ -197,7 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* --- ANIMAÇÃO DE ENTRADA DA PÁGINA DANCE --- */
 (function initDanceAnimation() {
     const run = () => {
         const danceTitle = document.querySelector('.dance-title');
@@ -226,7 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* --- ANIMAÇÃO AO ROLAR NA PÁGINA DANCE (SECÇÃO PERCURSO) --- */
 (function initDanceStoryScroll() {
     const run = () => {
         const elements = document.querySelectorAll('.story-dancer-img, .story-paragraph');
@@ -251,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* --- GALERIA DA PÁGINA DANCE + PHOTOGRAPHY (FADE AO ROLAR + LIGHTBOX AO CLICAR) --- */
 (function initDanceGallery() {
     const run = () => {
         const cards = Array.from(document.querySelectorAll('.gallery-card'));
@@ -336,14 +284,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* --- ANIMAÇÃO DE ENTRADA DO HERO (PHOTOGRAPHY) --- */
 (function initPhotographyHeroReveal() {
     const revealHero = () => {
         const photoTitle = document.querySelector('.photography-title');
         const photoImg = document.querySelector('.photography-hero-img');
         if (!photoTitle && !photoImg) return;
 
-        // Força o reflow para garantir que o estado inicial (opacity: 0) é pintado antes da transição
         if (photoImg) {
             void photoImg.offsetWidth;
         }
@@ -375,9 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
-/* ==========================================================
-   SCROLL REVEAL — ANIMAÇÃO SUAVE DE APARECIMENTO (PHOTOGRAPHY)
-   ========================================================== */
 (function initPhotographyScrollReveal() {
     const run = () => {
         const targets = document.querySelectorAll(

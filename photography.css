@@ -21,7 +21,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- NAVBAR IGUAL ÀS RESTANTES PÁGINAS --- */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -108,7 +108,7 @@ body {
     transform: scaleX(1);
 }
 
-/* --- SECÇÃO HERO --- */
+
 .photography-main {
     width: 100%;
     flex: 1;
@@ -125,7 +125,7 @@ body {
     gap: 36px;
 }
 
-/* Coluna Esquerda: Título grande + linha vermelha a sair pela esquerda */
+
 .photography-title-col {
     position: relative;
     z-index: 10;
@@ -155,7 +155,7 @@ body {
     display: block;
 }
 
-/* Linha #7c3b3b encostada à base do título e a sair pela margem esquerda */
+
 .photography-title::after {
     content: '';
     position: absolute;
@@ -182,7 +182,7 @@ body {
     transform: scaleX(1);
 }
 
-/* Coluna Direita: Fotografia em destaque */
+
 .photography-image-col {
     display: flex;
     justify-content: flex-end;
@@ -226,7 +226,7 @@ body {
     width: 100%;
 }
 
-/* Imagem ao lado do texto alinhada com a margem da galeria */
+
 .project-image-col {
     margin-left: 0;
     margin-right: 0;
@@ -242,7 +242,7 @@ body {
     display: block;
 }
 
-/* Coluna direita: Título + linha vermelha a sair pela margem direita */
+
 .project-content-col {
     display: flex;
     flex-direction: column;
@@ -263,7 +263,7 @@ body {
     margin-bottom: 44px;
 }
 
-/* Linha vermelha que começa no início do título e sai totalmente pela direita */
+
 .project-title::after {
     content: '';
     position: absolute;
@@ -274,7 +274,7 @@ body {
     background-color: var(--accent-rule);
 }
 
-/* Dois parágrafos alinhados à esquerda */
+
 .project-paragraphs {
     display: flex;
     flex-direction: column;
@@ -319,7 +319,7 @@ body {
     margin-bottom: 36px;
 }
 
-/* Sai pela margem esquerda do ecrã e estende-se até ao fim do título (junto à foto) */
+
 .project-title--left::after {
     content: '';
     position: absolute;
@@ -356,9 +356,7 @@ body {
     justify-content: flex-end;
 }
 
-/* ==========================================================
-   GALERIA DO PROJETO (MASONRY ENCAIXADO — 3 COLUNAS GRANDES)
-   ========================================================== */
+
 .project-gallery-masonry {
     display: block;
     width: 100%;
@@ -410,7 +408,7 @@ body {
     filter: brightness(0.84);
 }
 
-/* --- LIGHTBOX --- */
+
 .lightbox {
     position: fixed;
     inset: 0;
@@ -512,9 +510,7 @@ body {
     right: 18px;
 }
 
-/* ==========================================================
-   RESPONSIVO — TABLETS (até 1024px)
-   ========================================================== */
+
 @media (max-width: 1024px) {
     body {
         padding: 28px 36px 48px;
@@ -616,9 +612,7 @@ body {
     }
 }
 
-/* ==========================================================
-   RESPONSIVO — TELEMÓVEIS (até 768px)
-   ========================================================== */
+
 @media (max-width: 768px) {
     body {
         padding: 20px 20px 44px;
@@ -722,9 +716,7 @@ body {
     }
 }
 
-/* ==========================================================
-   ANIMAÇÃO DE APARECIMENTO SUAVE (SCROLL FADE-UP)
-   ========================================================== */
+
 .fade-reveal {
     opacity: 0;
     transform: translateY(22px);
@@ -738,7 +730,7 @@ body {
     transform: translateY(0);
 }
 
-/* Ligeiro atraso escalonado para os parágrafos e cartões da galeria */
+
 .project-paragraphs .project-paragraph.fade-reveal:nth-child(2) {
     transition-delay: 0.12s;
 }
@@ -758,7 +750,7 @@ body {
     }
 }
 
-/* Botão no final de Dance para voltar a Works */
+
 .dance-back-wrap {
     width: 100%;
     display: flex;

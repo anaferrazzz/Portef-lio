@@ -22,7 +22,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- NAVBAR --- */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -85,7 +85,7 @@ body {
     background-color: var(--ink-dark);
 }
 
-/* --- LINE ARTS EM GRANDE (CANTOS + SOBREPOSIÇÃO ATRÁS DO NOME) --- */
+/
 .lineart-field {
     position: fixed;
     inset: 0;
@@ -101,7 +101,7 @@ body {
     mix-blend-mode: multiply;
 }
 
-/* Grande a sair do canto superior/esquerdo e a passar por trás do nome */
+
 .lineart-big-left {
     top: 84px;
     left: -24px;
@@ -110,7 +110,7 @@ body {
     opacity: 0.42;
 }
 
-/* Grande a sobrepor-se por baixo/atrás de Ana Ferraz */
+
 .lineart-big-center {
     top: 105px;
     left: 14%;
@@ -119,7 +119,7 @@ body {
     opacity: 0.36;
 }
 
-/* Flor pequena mesmo junto ao final de "Ferraz" */
+
 .lineart-ferraz-end {
     top: 33%;
     left: 42%;
@@ -128,7 +128,7 @@ body {
     opacity: 0.44;
 }
 
-/* Canto inferior direito mais inclinado e a sair mesmo do canto da tela */
+
 .lineart-bottom-right {
     bottom: -90px;
     right: -32px;
@@ -137,7 +137,7 @@ body {
     opacity: 0.48;
 }
 
-/* --- CAPA EDITORIAL --- */
+
 .hero-container {
     display: flex;
     align-items: center;
@@ -204,7 +204,7 @@ body {
     color: rgba(17, 17, 17, 0.78);
 }
 
-/* --- RESPONSIVO --- */
+
 @media (max-width: 1024px) {
     body {
         padding: 28px 36px 48px;

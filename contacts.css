@@ -22,7 +22,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- NAVBAR IGUAL ÀS OUTRAS PÁGINAS --- */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -46,7 +46,7 @@ body {
     pointer-events: none;
 }
 
-/* Logo com a mesma micro-animação suave da página inicial */
+
 .logo {
     text-decoration: none;
     color: var(--ink-dark);
@@ -86,7 +86,7 @@ body {
     white-space: nowrap;
 }
 
-/* Linha animada por baixo dos links ao passar o rato */
+
 .nav-links a::after {
     content: '';
     position: absolute;
@@ -128,7 +128,7 @@ body {
     padding: 20px 0 40px;
 }
 
-/* --- TÍTULO "Find / me" E LINHA A SAIR PELA ESQUERDA --- */
+
 .contacts-title-col {
     position: relative;
     padding-left: 6%;
@@ -160,7 +160,7 @@ body {
     margin-left: clamp(75px, 11vw, 165px);
 }
 
-/* Linha vinho #7c3b3b que sai totalmente pela borda esquerda e termina junto ao "me" */
+
 .contacts-title::after {
     content: '';
     position: absolute;
@@ -186,7 +186,7 @@ body {
     transform: scaleX(1);
 }
 
-/* --- COLUNA DOS CONTACTOS À DIREITA --- */
+
 .contacts-list-col {
     display: flex;
     justify-content: flex-start;
@@ -267,9 +267,7 @@ body {
     transform: scaleX(1);
 }
 
-/* ==========================================================
-   RESPONSIVO (TABLETS E TELEMÓVEIS)
-   ========================================================== */
+
 @media (max-width: 960px) {
     body {
         padding: 28px 32px 48px;

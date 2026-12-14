@@ -21,7 +21,7 @@ body {
     overflow-x: hidden;
 }
 
-/* --- NAVBAR IGUAL ÀS RESTANTES PÁGINAS --- */
+/* --- NAVBAR --- */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -221,9 +221,7 @@ body {
     transform: scale(1);
 }
 
-/* ==========================================================
-   SECÇÃO 2: PERCURSO NA DANÇA (SCROLL)
-   ========================================================== */
+
 .dance-story {
     width: 100%;
     max-width: 100%;
@@ -297,9 +295,7 @@ body {
     transform: translateY(0);
 }
 
-/* ==========================================================
-   SECÇÃO 3: GALERIA DE FOTOS (ENCAIXADA / MASONRY 4 COLUNAS)
-   ========================================================== */
+
 .dance-gallery-section {
     display: block;
     width: 100%;
@@ -472,7 +468,7 @@ body {
     right: 18px;
 }
 
-/* Botão no final de Dance para voltar a Works */
+
 .dance-back-wrap {
     width: 100%;
     display: flex;
@@ -515,9 +511,6 @@ body {
     transform: translateX(4px);
 }
 
-/* ==========================================================
-   TABLETS (até 1024px)
-   ========================================================== */
 @media (max-width: 1024px) {
     body {
         padding: 32px 36px 0;
@@ -590,9 +583,7 @@ body {
     }
 }
 
-/* ==========================================================
-   TELEMÓVEIS (até 768px)
-   ========================================================== */
+
 @media (max-width: 768px) {
     body {
         padding: 20px 20px 0;
@@ -711,9 +702,7 @@ body {
     }
 }
 
-/* ==========================================================
-   TELEMÓVEIS MUITO PEQUENOS (até 480px)
-   ========================================================== */
+
 @media (max-width: 480px) {
     body {
         padding: 18px 16px 0;
